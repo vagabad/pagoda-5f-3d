@@ -88,19 +88,19 @@ const BASE_HALF = 12.0;          // 석조 기단 반폭
 const BASE_H   = 1.4;            // 기단 높이
 const STAIR_BASE_HALF = 2.4;     // 정면 돌계단 반폭
 const BASE_STAIR_RUN  = 3.45;    // 정면 돌계단 3단 길이
-const FLOOR_H  = 4.0;
-const FY  = [1.4, 5.4, 9.4, 13.4, 17.4];          // 각 층 바닥 높이
+const FLOOR_H  = 5.2;
+const FY  = [1.4, 6.6, 11.8, 17.0, 22.2];          // 각 층 바닥 높이
 const HS  = [5.5, 5.0, 4.7, 4.4, 4.1];            // 각 층 법당 내부 반폭
 const BW  = 2.0;                                   // 회랑 폭
 const BO  = HS.map(h => h + BW);                   // 회랑 바깥 반폭
-const WALL_T = 0.3, CEIL_H = 3.75, DOOR_HALF = 0.9, DOOR_H = 2.4;
-const EAVE_OVER = 2.1, EAVE_Y = 2.75, EAVE_LIFT = 0.7;
+const WALL_T = 0.3, CEIL_H = 4.95, DOOR_HALF = 0.9, DOOR_H = 2.5;
+const EAVE_OVER = 2.1, EAVE_Y = 3.75, EAVE_LIFT = 0.75;
 const SZ_T = -2.0, SZ_B = 2.6, SZ_HOLE = 0.9;
 function stairBand(f){
   // 0(1->2층), 2(3->4층)은 서쪽 / 1(2->3층), 3(4->5층)은 동쪽 — 위층(4·5층)에서도 입구가 넉넉하도록 배치
   return (f % 2 === 0) ? {x0:-3.2, x1:-1.65, side:'west'} : {x0:1.65, x1:3.2, side:'east'};
 }
-const RUN = SZ_B - SZ_T, STEP_N = 20;
+const RUN = SZ_B - SZ_T, STEP_N = 24;
 const WALK_BAL = 0.32;           // 회랑 가장자리 여유
 const PLAYER_R = 0.25, SPEED = 3.2, EYE = 1.25;
 
@@ -814,7 +814,7 @@ function buildBalcony(f){
   const bo = BO[f], hs = HS[f], y0 = FY[f];
   const bays = 5, step = 2*bo/bays;
   const thick = f === 0 ? 0.38 : 0.28;       // 기둥 굵기 (1층은 더 굵게)
-  const colH = f === 0 ? 2.78 : 2.75;
+  const colH = f === 0 ? 3.78 : 3.75;
   const seen = {};
 
   function sidePos(side, u){ // (x,z) + 축
@@ -848,10 +848,11 @@ function buildBalcony(f){
   }
   // 위쪽 둘레 보
   const rB = bo - 0.15;
-  bx('darkWood', 0, y0+3.0, rB, bo*2+0.3, 0.24, 0.22, 0, 0.95);
-  bx('darkWood', 0, y0+3.0, -rB, bo*2+0.3, 0.24, 0.22, 0, 0.95);
-  bx('darkWood', rB, y0+3.0, 0, 0.22, 0.24, bo*2+0.3, 0, 0.95);
-  bx('darkWood', -rB, y0+3.0, 0, 0.22, 0.24, bo*2+0.3, 0, 0.95);
+  const beamY = y0 + EAVE_Y + 0.25;
+  bx('darkWood', 0, beamY, rB, bo*2+0.3, 0.24, 0.22, 0, 0.95);
+  bx('darkWood', 0, beamY, -rB, bo*2+0.3, 0.24, 0.22, 0, 0.95);
+  bx('darkWood', rB, beamY, 0, 0.22, 0.24, bo*2+0.3, 0, 0.95);
+  bx('darkWood', -rB, beamY, 0, 0.22, 0.24, bo*2+0.3, 0, 0.95);
 
   // 붉은 난간 (회랑 가장자리)
   const rR = bo - 0.15;
